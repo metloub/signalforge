@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SignalForge</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Memory-driven AI ops</p>
+        <h1>Turn messy project notes into durable memory, ranked actions, and cited briefs.</h1>
+        <p class="lede">
+          SignalForge is not a chatbot. It ingests raw notes, extracts structured state with OpenAI,
+          embeds memory for retrieval, and generates operational briefs from what the system knows.
+        </p>
+        <div class="mode" id="mode">Checking mode...</div>
+      </section>
+
+      <section class="panel composer">
+        <div>
+          <label for="projectName">Project</label>
+          <input id="projectName" value="Discord Challenge Build" />
+        </div>
+        <div>
+          <label for="note">Messy note</label>
+          <textarea id="note">We decided to build a stateful AI project copilot, not a chat wrapper. The system must remember decisions, risks, and tasks across sessions. Risk: the demo will feel shallow if it only summarizes text. Need to add retrieval, action status tracking, and a cited mission brief. Maya owns the README and launch demo.</textarea>
+        </div>
+        <button id="ingest">Ingest note</button>
+      </section>
+
+      <section class="grid">
+        <div class="panel">
+          <div class="panel-title">
+            <h2>Latest Brief</h2>
+            <button id="refreshBrief">Regenerate</button>
+          </div>
+          <div id="brief" class="brief empty">Ingest a note to generate a brief.</div>
+        </div>
+
+        <div class="panel">
+          <h2>Open Actions</h2>
+          <div id="actions" class="list empty">No actions yet.</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Retrieved Memory</h2>
+        <div id="memories" class="memory-grid empty">No memories yet.</div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
